@@ -18,7 +18,6 @@ theorem Race.bound {n : Type*} [DecidableEq n] {A : Finset (Finset n)}
   · have hne : FranklEntropy.HasNonemptySet A := by
       have hnonempty : A.Nonempty := Finset.nonempty_iff_ne_empty.mpr hA
       by_contra h
-      push_neg at h
       apply h_ne_singleton_empty
       ext S
       simp only [Finset.mem_singleton]
