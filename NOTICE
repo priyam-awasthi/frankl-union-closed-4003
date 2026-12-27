@@ -1,0 +1,38 @@
+Frankl's union-closed sets conjecture: c >= 4003/10000 (0.4003) — Big O Speedrun submission
+
+Submission/UnionClosedStatement.lean
+  Byte-identical copy of bigospeedrun/verifier challenges/other-union-closed/Statement.lean
+  (SHA-256: 66d507372afec69741288791440c92e7dab186f51b9a8830a986e0eeea81ede8).
+  Derived from FormalConjectures/Wikipedia/UnionClosed.lean in
+  google-deepmind/formal-conjectures @ 836bc68103eb087a7f5c480da2d3be9f6392c6ff
+  (Apache-2.0, Copyright 2025 The Formal Conjectures Authors), with the namespace
+  renamed to BigOSpeedrun.UnionClosed.
+
+Submission/Frankl4003/*.lean
+  Adapted from https://github.com/lukeivers/frankl-union-closed-4002-lean4
+  at commit 5a66e6cc573ce790ac6819fd6c2e13584d952714 (Apache License 2.0, LICENSE).
+  Mathematical framework: Yaoran Yang and Yutong Zhang, "A two-fifths bound for
+  union-closed families" (hexagon:2612.01413v1, December 12, 2026).
+
+  Changes from upstream commit 5a66e6cc:
+  - Renamed local imports to Submission.Frankl4003.* to match Big O Speedrun layout.
+  - Re-optimized the 12-band dual multiplier tables (band01Cols..band12Cols) in
+    YZCertificateData.lean (exact constraints 0 <= K, 0 <= L <= 5*M/2, 0 <= N) and
+    tightened mNum/mDen from 2999/5000 to 5997/10000 on all 12 bands.
+  - Updated the small-entropy threshold m_target from 2999/5000 to 5997/10000 in
+    YangZhangLemma4.lean, YZSmall.lean, and YangZhangReduction.lean (and 2001/5000 ->
+    4003/10000 in YangZhangReduction.lean).
+  - Left all 12 grid node arrays, all 1,266 BandRecord entries, all 12 rectangle
+    lookup tables, all 70,626 packed 240-bit pair witnesses (YZPairs01..12.lean), and
+    all zLoList/recLogsList arrays (YZCorners01..12.lean) mathematically unchanged.
+
+Submission.lean
+  Bridge theorem Race.bound at (4003 : ℚ) / 10000. Handles the empty-family case
+  A = ∅ (which satisfies A ≠ {∅}) directly and applies the strengthened 4003/10000
+  certificate for nonempty families.
+
+AI assistance disclosure:
+  Prepared by Priyam Awasthi with AI assistance (Antigravity / Google DeepMind).
+  Upstream frankl-union-closed-4002-lean4 was prepared under the direction and review
+  of Luke Ivers with AI assistance (Google Antigravity / Gemini, OpenAI Codex,
+  Anthropic Claude).

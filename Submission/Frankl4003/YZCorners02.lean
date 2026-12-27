@@ -1,0 +1,150 @@
+module
+-- Adapted from lukeivers/frankl-union-closed-4002-lean4 @ 5a66e6cc (Apache-2.0): imports renamed to Submission.Frankl4003.*.
+
+public import Submission.Frankl4003.YZCertificateData
+
+@[expose] public section
+
+open YZCertCheck YZCertificateData
+
+namespace YZCorners02
+
+private def zLoList : List ℕ := [
+  0, 35442607, 136696575, 320383938, 623244756, 1103796306,
+  1848263102, 2979135085, 4666132107, 7139480342, 10705133337, 15761196205,
+  22814025575, 32491360430, 45548156425, 62858578219, 85384945956, 114112042576,
+  149934217285, 193486131896, 244919158579, 303647625112, 368121115225, 435709818421,
+  502797020684, 565132448022, 618410470049, 658935795829, 684187413922, 693126321353,
+  686193506863, 665051363214, 632182975835, 590467526307, 542816170226, 491908771434,
+  440036288411, 389032655560, 340271957241, 294706974773, 252929526766, 215238483365,
+  181706324697, 152239108914, 126627463706, 104588040317, 85795971158, 69909351048,
+  56587010985, 45500854320, 36343894477, 28835003863, 22721227026, 17778299788,
+  13809945641, 10646348852, 8142117344, 6173980973, 4638386937, 3449118445,
+  2535002862, 1837811745, 1310316566, 914567505, 620383170, 404057687,
+  247291127, 136333590, 61395896, 16439447, 0
+]
+private def zLoFn (a : Fin (70 + 1)) : ℕ := zLoList.getD a.val 0
+
+private def recLogsList : List (ℕ × ℕ × ℕ) := [
+  (579540128, 12467710848980, 7460230880081), (542801484098, 870832771095, 8183513471081),
+  (1708165163083, 6056455953325, 202778147703), (83457411764, 9743826471359, 2525590150216),
+  (2531884325227, 6833154960513, 84019324785), (3171772293044, 7265421972275, 43563799070),
+  (906326344747, 8746148716851, 517791078916), (3878045798312, 5044106181248, 27513489502),
+  (4242611280290, 8246781050587, 14740224849), (3514550086764, 8262450386541, 30479017834),
+  (4626385932871, 8791361163422, 9991871011), (3871742111059, 8802516163405, 21195462943),
+  (359838852675, 9971370339065, 1196783649352), (5025022553287, 6302745937044, 8438209364),
+  (5433490133150, 10045792507616, 4420950733), (26957108516, 7498339420815, 3648006065162),
+  (5857537923907, 10044283543548, 2905923746), (2842874850645, 10892584266939, 60043611975),
+  (7222752214261, 10833596347726, 749797679), (6750649325743, 10834034697901, 1190544898),
+  (2236723372337, 7827585131697, 113399954657), (196539839749, 15273467053677, 1723552367081),
+  (1472424714777, 10300253296159, 260588807333), (6296157049581, 11888348158365, 1851958989),
+  (1960870197500, 13706985024262, 151680250449), (108780942, 23170257424248, 9126229592641),
+  (7715196239530, 11886955788196, 452980075), (7222884878817, 8782283052951, 883511884),
+  (6750894754953, 8233520600808, 1436463271), (6296877985953, 7224576746270, 2573816930),
+  (5978086042, 18675967643059, 5122643675971), (638474161505, 5769750872716, 757617727643),
+  (5858660654672, 6753490686951, 4029974062), (1264377102696, 5763505896950, 336249598069),
+  (1072651518743, 13971850999345, 418703982374), (8232356579890, 11886775515262, 272826971),
+  (6296302975436, 8783395866287, 1998358356), (317887142435, 1301712324433, 8295803276445),
+  (962561514, 20495060946061, 6946395131970), (760879560308, 14181181023118, 629714196732),
+  (5434171906725, 7227105758637, 5104474558), (527974164291, 14441041890997, 891108313059),
+  (7715232008961, 10041875491489, 489639877), (6751358529753, 7223902473979, 1900046116),
+  (693774369570, 693774369570, 7374576191002), (53198465706, 16512995479884, 2960208339410),
+  (436753477586, 14588269654384, 1038828940762), (6297992174421, 6297992174421, 3686778746),
+  (5027539466464, 5440026255699, 10954065993), (13108898115, 7855737260147, 4371218971155),
+  (5857759004764, 8235208970002, 3127678122), (295228177822, 14913234690789, 1363993112412),
+  (128942068127, 15663133614079, 2112171740269), (2746003567, 19451213832863, 5898982661630),
+  (134431718535, 2074852685149, 8456542856861), (13556269607238, 13556269607238, 2591896),
+  (11886519143001, 13556245031579, 8178577), (10832872738905, 13556254412957, 21036006),
+  (10041431042385, 13556273980630, 44854343), (9376017595522, 13556315007687, 86031557),
+  (8781554997134, 13556384334769, 154846933), (11886517890922, 11886517890922, 13765243),
+  (10832876214268, 11886532048005, 26622581), (10041440792618, 11886557954961, 50440542),
+  (9376023164664, 11886594873243, 91617738), (8781563954979, 11886667671010, 160432183),
+  (10832891191268, 10832891191268, 39479688), (10041449470648, 10832910860029, 63297663),
+  (9376036786489, 10832952818784, 104474038), (8781572604493, 10833020761629, 173288354),
+  (8232369395433, 10833132906641, 285681035), (10041486610206, 10041486610206, 87113746),
+  (9376059824701, 10041514543564, 128290379), (8781596397050, 10041583376095, 197102976),
+  (8232393162147, 10041695670885, 309492988), (9376101835705, 9376101835705, 169464021),
+  (8781638371416, 9376170733144, 238273725), (8232435087053, 9376283171490, 350659024),
+  (8781708552062, 8781708552062, 307078288), (8232503142388, 8781819007102, 419456562),
+  (7715341859516, 8781999239642, 599583660), (8232615657196, 8232615657196, 531821540),
+  (7715454281709, 8232796000247, 711928359), (7715634596940, 7715634596940, 892002656),
+  (7223177319131, 7715918815456, 1175847760), (7223461462324, 7223461462324, 1459612099),
+  (4627390209224, 6760451975964, 10999225888), (427682449234, 1056858679833, 7738513064814),
+  (3180473967298, 4668675845331, 52294466586), (241329830375, 15089329701598, 1539831416696),
+  (743490784, 20751577870879, 7204527219177), (242860024478, 1535494421437, 8218911954123),
+  (6750673032388, 10042598114699, 1214335445), (5433530968007, 9380381270066, 4461949262),
+  (5023456470400, 8238939780090, 6869442626), (354320783, 21483592845455, 7945486364857),
+  (159479244376, 15464945054090, 1914522910223), (5023194591459, 13562805226888, 6606524216),
+  (1624407580, 19974304498366, 6423425493234), (3872027295470, 7736163266451, 21481964215),
+  (200606609083, 1737556034089, 5147167518799), (68127182037, 4196529682423, 2979649627777)
+]
+private def recLogsFn (r : Fin 102) : ℕ × ℕ × ℕ := recLogsList.getD r.val (0, 0, 0)
+
+private theorem nodeEnts_ok : checkAllNodeEnts band02 1000000000000 12 zLoFn = true := by
+  decide +kernel
+
+private theorem recLogs_ok : checkAllRecLogs band02 1000000000000 12 recLogsFn = true := by
+  decide +kernel
+
+private theorem rows_00_05 : CornerRowsValid band02 0 5 :=
+  checkCornerRows_sound band02_wf (checkAllNodeEnts_sound band02_wf nodeEnts_ok).1 (checkAllNodeEnts_sound band02_wf nodeEnts_ok).2 (checkAllRecLogs_sound band02_wf recLogs_ok) 0 5 (by decide +kernel)
+
+private theorem rows_05_10 : CornerRowsValid band02 5 10 :=
+  checkCornerRows_sound band02_wf (checkAllNodeEnts_sound band02_wf nodeEnts_ok).1 (checkAllNodeEnts_sound band02_wf nodeEnts_ok).2 (checkAllRecLogs_sound band02_wf recLogs_ok) 5 5 (by decide +kernel)
+
+private theorem rows_10_15 : CornerRowsValid band02 10 15 :=
+  checkCornerRows_sound band02_wf (checkAllNodeEnts_sound band02_wf nodeEnts_ok).1 (checkAllNodeEnts_sound band02_wf nodeEnts_ok).2 (checkAllRecLogs_sound band02_wf recLogs_ok) 10 5 (by decide +kernel)
+
+private theorem rows_15_20 : CornerRowsValid band02 15 20 :=
+  checkCornerRows_sound band02_wf (checkAllNodeEnts_sound band02_wf nodeEnts_ok).1 (checkAllNodeEnts_sound band02_wf nodeEnts_ok).2 (checkAllRecLogs_sound band02_wf recLogs_ok) 15 5 (by decide +kernel)
+
+private theorem rows_20_25 : CornerRowsValid band02 20 25 :=
+  checkCornerRows_sound band02_wf (checkAllNodeEnts_sound band02_wf nodeEnts_ok).1 (checkAllNodeEnts_sound band02_wf nodeEnts_ok).2 (checkAllRecLogs_sound band02_wf recLogs_ok) 20 5 (by decide +kernel)
+
+private theorem rows_25_30 : CornerRowsValid band02 25 30 :=
+  checkCornerRows_sound band02_wf (checkAllNodeEnts_sound band02_wf nodeEnts_ok).1 (checkAllNodeEnts_sound band02_wf nodeEnts_ok).2 (checkAllRecLogs_sound band02_wf recLogs_ok) 25 5 (by decide +kernel)
+
+private theorem rows_30_35 : CornerRowsValid band02 30 35 :=
+  checkCornerRows_sound band02_wf (checkAllNodeEnts_sound band02_wf nodeEnts_ok).1 (checkAllNodeEnts_sound band02_wf nodeEnts_ok).2 (checkAllRecLogs_sound band02_wf recLogs_ok) 30 5 (by decide +kernel)
+
+private theorem rows_35_40 : CornerRowsValid band02 35 40 :=
+  checkCornerRows_sound band02_wf (checkAllNodeEnts_sound band02_wf nodeEnts_ok).1 (checkAllNodeEnts_sound band02_wf nodeEnts_ok).2 (checkAllRecLogs_sound band02_wf recLogs_ok) 35 5 (by decide +kernel)
+
+private theorem rows_40_45 : CornerRowsValid band02 40 45 :=
+  checkCornerRows_sound band02_wf (checkAllNodeEnts_sound band02_wf nodeEnts_ok).1 (checkAllNodeEnts_sound band02_wf nodeEnts_ok).2 (checkAllRecLogs_sound band02_wf recLogs_ok) 40 5 (by decide +kernel)
+
+private theorem rows_45_50 : CornerRowsValid band02 45 50 :=
+  checkCornerRows_sound band02_wf (checkAllNodeEnts_sound band02_wf nodeEnts_ok).1 (checkAllNodeEnts_sound band02_wf nodeEnts_ok).2 (checkAllRecLogs_sound band02_wf recLogs_ok) 45 5 (by decide +kernel)
+
+private theorem rows_50_55 : CornerRowsValid band02 50 55 :=
+  checkCornerRows_sound band02_wf (checkAllNodeEnts_sound band02_wf nodeEnts_ok).1 (checkAllNodeEnts_sound band02_wf nodeEnts_ok).2 (checkAllRecLogs_sound band02_wf recLogs_ok) 50 5 (by decide +kernel)
+
+private theorem rows_55_60 : CornerRowsValid band02 55 60 :=
+  checkCornerRows_sound band02_wf (checkAllNodeEnts_sound band02_wf nodeEnts_ok).1 (checkAllNodeEnts_sound band02_wf nodeEnts_ok).2 (checkAllRecLogs_sound band02_wf recLogs_ok) 55 5 (by decide +kernel)
+
+private theorem rows_60_65 : CornerRowsValid band02 60 65 :=
+  checkCornerRows_sound band02_wf (checkAllNodeEnts_sound band02_wf nodeEnts_ok).1 (checkAllNodeEnts_sound band02_wf nodeEnts_ok).2 (checkAllRecLogs_sound band02_wf recLogs_ok) 60 5 (by decide +kernel)
+
+private theorem rows_65_70 : CornerRowsValid band02 65 70 :=
+  checkCornerRows_sound band02_wf (checkAllNodeEnts_sound band02_wf nodeEnts_ok).1 (checkAllNodeEnts_sound band02_wf nodeEnts_ok).2 (checkAllRecLogs_sound band02_wf recLogs_ok) 65 5 (by decide +kernel)
+
+theorem band02_corners_valid : BandCornersValid band02 := by
+  apply bandCornersValid_of_rows
+  have h_10 : CornerRowsValid band02 0 10 := cornerRowsValid_append rows_00_05 rows_05_10
+  have h_15 : CornerRowsValid band02 0 15 := cornerRowsValid_append h_10 rows_10_15
+  have h_20 : CornerRowsValid band02 0 20 := cornerRowsValid_append h_15 rows_15_20
+  have h_25 : CornerRowsValid band02 0 25 := cornerRowsValid_append h_20 rows_20_25
+  have h_30 : CornerRowsValid band02 0 30 := cornerRowsValid_append h_25 rows_25_30
+  have h_35 : CornerRowsValid band02 0 35 := cornerRowsValid_append h_30 rows_30_35
+  have h_40 : CornerRowsValid band02 0 40 := cornerRowsValid_append h_35 rows_35_40
+  have h_45 : CornerRowsValid band02 0 45 := cornerRowsValid_append h_40 rows_40_45
+  have h_50 : CornerRowsValid band02 0 50 := cornerRowsValid_append h_45 rows_45_50
+  have h_55 : CornerRowsValid band02 0 55 := cornerRowsValid_append h_50 rows_50_55
+  have h_60 : CornerRowsValid band02 0 60 := cornerRowsValid_append h_55 rows_55_60
+  have h_65 : CornerRowsValid band02 0 65 := cornerRowsValid_append h_60 rows_60_65
+  have h_70 : CornerRowsValid band02 0 70 := cornerRowsValid_append h_65 rows_65_70
+  exact h_70
+
+end YZCorners02
+
+end

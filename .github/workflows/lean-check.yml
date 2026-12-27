@@ -1,0 +1,24 @@
+name: Lean Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build-args: Submission
+      - name: Static axiom/sorry check
+        run: |
+          cat <<'EOF' > /tmp/check_axioms.lean
+          import Submission
+          #print axioms Race.bound
+          EOF
+          lake env lean /tmp/check_axioms.lean
