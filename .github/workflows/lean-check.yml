@@ -13,12 +13,23 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           auto-config: false
+          build: false
           use-mathlib-cache: true
-          build-args: Submission
-      - name: Static axiom/sorry check
+      - name: Build Submission
+        run: lake build Submission
+      - name: Check target and axioms of Race.bound
         run: |
-          cat <<'EOF' > /tmp/check_axioms.lean
+          lake env lean --stdin <<'EOF'
           import Submission
+          import Lean.Util.CollectAxioms
           #print axioms Race.bound
+          open Lean in
+          run_cmd do
+            let env ← getEnv
+            let some (.thmInfo _) := env.find? `Race.bound
+              | throwError "Race.bound is not a theorem"
+            let allowed : List Name := [`propext, `Quot.sound, `Classical.choice]
+            for name in ← collectAxioms `Race.bound do
+              unless allowed.contains name do
+                throwError "Forbidden axiom: {name}"
           EOF
-          lake env lean /tmp/check_axioms.lean
